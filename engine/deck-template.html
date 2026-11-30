@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck title: subtitle</title>
+<!-- brand favicon: brands/move78/assets/icon.svg -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%0A  %3C%21-- Move78 logo: a Game of Life glider on a 3%C3%973 grid, the last cell in the accent. --%3E%0A  %3Crect width=%22600%22 height=%22600%22 fill=%22%23f1f4f3%22/%3E%0A  %3Cg fill=%22%23cbd2d4%22%3E%0A    %3Crect x=%229%22 y=%229%22 width=%226%22 height=%22582%22/%3E%3Crect x=%22201%22 y=%229%22 width=%226%22 height=%22582%22/%3E%0A    %3Crect x=%22393%22 y=%229%22 width=%226%22 height=%22582%22/%3E%3Crect x=%22585%22 y=%229%22 width=%226%22 height=%22582%22/%3E%0A    %3Crect x=%229%22 y=%229%22 width=%22582%22 height=%226%22/%3E%3Crect x=%229%22 y=%22201%22 width=%22582%22 height=%226%22/%3E%0A    %3Crect x=%229%22 y=%22393%22 width=%22582%22 height=%226%22/%3E%3Crect x=%229%22 y=%22585%22 width=%22582%22 height=%226%22/%3E%0A  %3C/g%3E%0A  %3Cg fill=%22%231b2023%22%3E%0A    %3Crect x=%22220%22 y=%2228%22 width=%22160%22 height=%22160%22/%3E%3Crect x=%22412%22 y=%22220%22 width=%22160%22 height=%22160%22/%3E%0A    %3Crect x=%2228%22 y=%22412%22 width=%22160%22 height=%22160%22/%3E%3Crect x=%22220%22 y=%22412%22 width=%22160%22 height=%22160%22/%3E%0A  %3C/g%3E%0A  %3Crect x=%22412%22 y=%22412%22 width=%22160%22 height=%22160%22 fill=%22%23cd3a16%22/%3E%0A%3C/svg%3E">
+<style>
+  /* "Flow" deck style. Colour tokens, fonts and the corner mark come from brands/<id>/brand.json (apply-style.py):
+     cool off-white paper, graphite ink, vermilion as the only accent, Game of Life as the only decoration.
+     Light is the default; dark follows the system or the T key (data-theme on <html>). */
+  /* brand:start (generated from brands/move78/brand.json by engine/apply-style.py; edit the JSON, not this) */
+  @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+  :root {
+    --paper: #F1F4F3; --sheet: #FAFBFB; --ink: #1B2023; --ink-2: #4E575C; --ink-3: #6E787D;
+    --rule: #CBD2D4; --rule-soft: #DFE4E5; --grid: #E2E8E8; --stain: #CD3A16; --stain-ink: #AE2F0E;
+    --stain-soft: #F6DED5; --on-stain: #FFFFFF; --stain-night: #FF6B40; --cell: #1B2023; --cell-new: #CD3A16;
+    --night-cell: #CFDBD7; --dish: #F9FBFA; --dish-rim: #9AA5A9; --window-frame: #1B2023; --window-bg: #0A0E11;
+    --on-window: #E6ECEA; --on-window-2: #9FB0B2; --band-bg: #E2E8E7; --on-band: #1B2023; --on-band-2: #4E575C;
+    --band-accent: #CD3A16; --band-frame: #CBD2D4; --band-cell: #1B2023; --band-culture: 0.13; --ph-line: #E9B4A3;
+    --ph-bg: #FBEFEA; --ph-ink: #9A2A0C; --shadow: rgba(27, 32, 35, 0.12); --focus: #CD3A16;
+    --f-display: "Archivo", "Arial Narrow", sans-serif;
+    --f-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0E1214; --sheet: #151A1D; --ink: #E4EAE8; --ink-2: #A9B3B6; --ink-3: #85919A;
+      --rule: #2D363A; --rule-soft: #1F272A; --grid: #172023; --stain: #FF6B40; --stain-ink: #FF8C67;
+      --stain-soft: #33170E; --on-stain: #1A0A04; --cell: #CFDBD7; --cell-new: #FF6B40; --dish: #090D0F;
+      --dish-rim: #3E4A4F; --window-frame: #2F393D; --window-bg: #04070A; --on-window: #E4EAE8; --on-window-2: #93A3A6;
+      --band-bg: #04070A; --on-band: #E4EAE8; --on-band-2: #93A3A6; --band-accent: #FF6B40; --band-frame: #2F393D;
+      --band-cell: #CFDBD7; --band-culture: 0.32; --ph-line: #7A3420; --ph-bg: #23130D; --ph-ink: #FF9C7A;
+      --shadow: rgba(0, 0, 0, 0.5); --focus: #FF6B40;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0E1214; --sheet: #151A1D; --ink: #E4EAE8; --ink-2: #A9B3B6; --ink-3: #85919A;
+    --rule: #2D363A; --rule-soft: #1F272A; --grid: #172023; --stain: #FF6B40; --stain-ink: #FF8C67;
+    --stain-soft: #33170E; --on-stain: #1A0A04; --cell: #CFDBD7; --cell-new: #FF6B40; --dish: #090D0F;
+    --dish-rim: #3E4A4F; --window-frame: #2F393D; --window-bg: #04070A; --on-window: #E4EAE8; --on-window-2: #93A3A6;
+    --band-bg: #04070A; --on-band: #E4EAE8; --on-band-2: #93A3A6; --band-accent: #FF6B40; --band-frame: #2F393D;
+    --band-cell: #CFDBD7; --band-culture: 0.32; --ph-line: #7A3420; --ph-bg: #23130D; --ph-ink: #FF9C7A;
+    --shadow: rgba(0, 0, 0, 0.5); --focus: #FF6B40;
+    color-scheme: dark;
+  }
+  /* brand:end */
+
+  /* ---------- base ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--paper); color: var(--ink); font-family: var(--f-body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--stain-soft); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  a { color: var(--stain-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  /* a.ext: product links inside slide text; quiet dotted underline, opens in a new tab */
+  a.ext { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--ink-3); }
+  a.ext:hover, a.ext:focus-visible { color: var(--stain-ink); text-decoration-style: solid; text-decoration-color: currentColor; }
+  .band a.ext { text-decoration-color: var(--on-band-2); }
+
+  .deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 5vh 6vw 9vh;
+    display: flex; flex-direction: column; gap: 2.2vh;
+    opacity: 0; pointer-events: none; transform: translateX(24px);
+    transition: opacity .25s ease, transform .25s ease;
+    overflow-y: auto;
+  }
+  /* content slides: heading on top, the body centred in the space left below it */
+  .slide:not(.title-slide):not(.divider):not(.statement) > h2 + * { margin-top: auto; }
+  .slide:not(.title-slide):not(.divider):not(.statement) > :last-child { margin-bottom: auto; }
+  .slide.active { opacity: 1; pointer-events: auto; transform: none; }
+  .slide.prev { transform: translateX(-24px); }
+
+  /* ---------- type ---------- */
+  h1, h2, h3 { font-family: var(--f-display); color: var(--ink); }
+  h1 { font-variation-settings: "wdth" 125; font-weight: 800; font-size: clamp(2.6rem, min(6.0vw, 10.68vh), 7.20rem); line-height: 0.9; letter-spacing: -0.04em; }
+  h2 { font-variation-settings: "wdth" 116; font-weight: 740; font-size: clamp(1.7rem, min(3.0vw, 5.34vh), 3.60rem); line-height: 1.02; letter-spacing: -0.022em; }
+  h2 .tag { font-family: var(--f-mono); font-variation-settings: normal; font-size: 0.36em; font-weight: 400; letter-spacing: 0.06em; vertical-align: middle; color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule); padding: 0.25em 0.6em; margin-left: 0.8em; border-radius: 2px; }
+  h3 { font-variation-settings: "wdth" 108; font-weight: 700; font-size: clamp(1rem, min(1.35vw, 2.40vh), 1.62rem); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 0.45em; }
+  p, li { font-size: clamp(0.95rem, min(1.3vw, 2.31vh), 1.56rem); line-height: 1.55; color: var(--ink); }
+  em { font-style: italic; }
+  strong { font-weight: 600; color: var(--ink); }
+  .muted { color: var(--ink-2); }
+  ul { padding-left: 1.1em; list-style: none; }
+  li { position: relative; margin: 0.3em 0; }
+  li::before { content: ""; position: absolute; left: -1.05em; top: 0.62em; width: 6px; height: 6px; background: var(--stain); }
+  code { font-family: var(--f-mono); font-size: 0.9em; background: var(--rule-soft); color: var(--stain-ink); padding: 0.1em 0.35em; border-radius: 2px; }
+  kbd {
+    display: inline-block; font: 500 0.84em var(--f-mono); line-height: 1.3; color: var(--ink);
+    background: var(--sheet); border: 1px solid var(--rule); border-bottom: 2px solid var(--dish-rim);
+    border-radius: 2px; padding: 0.05em 0.4em; white-space: nowrap;
+  }
+  td kbd, .card kbd { margin: 0.08em 0; }
+
+  /* kicker: mono label with a live petri badge (added by the script to every slide with an h2) */
+  .kicker { display: flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .kicker canvas { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--rule); background: var(--dish); flex: none; }
+  .kicker b { color: var(--stain-ink); font-weight: 500; }
+  .slide > .kicker + h2 { margin-top: -1vh; }
+
+  /* ---------- layout ---------- */
+  .grid { display: grid; gap: 1.4vw; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 2px; padding: 1rem 1.15rem; min-width: 0; }
+  /* a lone card beside a table, figure or list keeps its own height instead of stretching to the row */
+  .grid > .card:only-of-type, .split > .card:only-of-type { align-self: center; }
+  .card p, .card li { font-size: clamp(0.85rem, min(1.08vw, 1.92vh), 1.30rem); color: var(--ink-2); }
+  .card strong { color: var(--ink); }
+  .card h3 { color: var(--ink); }
+  .card.key { border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--stain); }
+
+  /* code: the dark window surface with accent-tinted chrome */
+  pre {
+    position: relative;
+    font-family: var(--f-mono); font-size: clamp(0.72rem, min(0.92vw, 1.64vh), 1.10rem); line-height: 1.6;
+    background: var(--window-bg); color: var(--on-window);
+    border: 1px solid color-mix(in srgb, var(--stain-night) 22%, transparent); border-radius: 3px;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--stain-night) 10%, transparent), 0 24px 50px -30px var(--shadow);
+    padding: 0.95rem 1.15rem; overflow-x: auto; min-width: 0;
+  }
+  pre .c { color: #7A8794; font-style: italic; }
+  pre .k { color: var(--stain-night); }
+  pre .s { color: #F2B866; }
+  pre .p { color: #7A8794; user-select: none; }
+  pre code { background: none; color: inherit; padding: 0; }
+  pre::-webkit-scrollbar { height: 8px; }
+  pre::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--stain-night) 35%, transparent); border-radius: 4px; }
+  .copy {
+    position: absolute; top: 0.45rem; right: 0.45rem;
+    font: 500 0.7rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-window-2);
+    background: var(--window-bg); border: 1px solid var(--window-frame); border-radius: 2px;
+    padding: 0.25rem 0.55rem; cursor: pointer; opacity: 0; transition: opacity .15s;
+  }
+  pre:hover .copy { opacity: 1; }
+  .copy.done { color: var(--stain-night); border-color: var(--stain-night); }
+
+  table { width: 100%; border-collapse: collapse; font-size: clamp(0.82rem, min(1.08vw, 1.92vh), 1.30rem); border-top: 2px solid var(--ink); }
+  th, td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--f-mono); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  td { color: var(--ink-2); }
+  td:first-child { color: var(--ink); }
+  td code { white-space: nowrap; }
+  table.keys td:first-child { width: 34%; }
+
+  .pill { display: inline-block; font: 500 0.74rem var(--f-mono); letter-spacing: 0.02em; padding: 0.15rem 0.5rem; border-radius: 2px; white-space: nowrap; }
+  .pill.bad { background: var(--stain); color: var(--on-stain); }
+  .pill.warn { color: var(--ph-ink); background: repeating-linear-gradient(-45deg, var(--ph-bg) 0 6px, transparent 6px 12px); outline: 1px dashed var(--ph-line); }
+
+  /* numbered steps (workflows) */
+  .flow { display: flex; flex-direction: column; gap: 0.6rem; counter-reset: s; }
+  .flow > div { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+  .flow > div::before {
+    counter-increment: s; content: counter(s, decimal-leading-zero);
+    width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 2px;
+    background: var(--ink); color: var(--paper); font: 500 0.8rem var(--f-mono); margin-top: 0.2rem;
+  }
+  .flow > div:first-child::before { background: var(--stain); color: var(--on-stain); }
+  .flow pre { padding: 0.5rem 0.85rem; margin-top: 0.3rem; }
+
+  /* ---------- diagrams on the bench (graph paper) ---------- */
+  .bench, .zone {
+    background-color: var(--sheet);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px; border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .arch { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.4vw; align-items: stretch; }
+  .zone { padding: 1rem; display: flex; flex-direction: column; gap: 0.65rem; }
+  .zone > .label { font-family: var(--f-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+  .box { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 2px; padding: 0.5rem 0.75rem; }
+  .box b { display: block; font-family: var(--f-display); font-variation-settings: "wdth" 110; font-weight: 700; font-size: clamp(0.85rem, min(1.08vw, 1.92vh), 1.30rem); }
+  .box span { font-size: clamp(0.75rem, min(0.92vw, 1.64vh), 1.10rem); color: var(--ink-2); }
+  .nodes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .node { background: var(--sheet); border: 1px dashed var(--ink-3); border-radius: 2px; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .node .box { border-width: 1px; }
+  .pods { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .pod { font: 500 0.7rem var(--f-mono); background: var(--stain); color: var(--on-stain); border-radius: 2px; padding: 0.2rem 0.45rem; }
+  .loop { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; padding: 1.2rem; }
+  .step { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 2px; padding: 0.9rem 1.1rem; min-width: 13rem; text-align: center; color: var(--ink-2); }
+  .step b { display: block; font-family: var(--f-display); font-variation-settings: "wdth" 112; font-weight: 740; color: var(--ink); margin-bottom: 0.2rem; }
+  .step:nth-of-type(3) { box-shadow: 4px 4px 0 var(--stain); }
+  .arrow { color: var(--stain); font-family: var(--f-mono); font-size: 1.4rem; }
+
+  /* ---------- media: screenshots, before/after, galleries (images and muted looping videos) ---------- */
+  figure { margin: 0; min-width: 0; }
+  figure.shot { border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; background: var(--sheet); }
+  figure.shot img, figure.shot video { display: block; width: 100%; height: auto; max-height: var(--mh, 60vh); object-fit: contain; background: var(--window-bg); }
+  figure figcaption { font: 500 0.72rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding: 0.55rem 0.7rem; border-top: 1px solid var(--rule); background: var(--sheet); }
+  figure figcaption b { color: var(--stain-ink); font-weight: 500; }
+  figure.shot.fit { width: fit-content; max-width: 100%; margin-inline: auto; }
+  figure.shot.fit img, figure.shot.fit video { width: auto; max-width: 100%; }
+  .ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.4vw; align-items: center; }
+  .ba > .arrow { font-size: clamp(1.4rem, min(2.4vw, 4.27vh), 3rem); }
+  .ba img, .ba video, .gallery img, .gallery video { display: block; width: 100%; aspect-ratio: var(--ar, 4 / 3); height: auto; object-fit: cover; }
+  .ba figure, .gallery figure { border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; background: var(--sheet); }
+  .gallery { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 1.2vw; }
+
+  /* ---------- title slide: headline left, PLATE 78 dish on the bench right ---------- */
+  .title-slide { justify-content: center; }
+  .title-slide p { font-size: clamp(1.05rem, min(1.6vw, 2.85vh), 1.92rem); color: var(--ink-2); max-width: 44ch; }
+  .title-slide .kicker { color: var(--stain-ink); }
+  .title-slide h1 .dot, .band h1 .dot { color: var(--stain); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 4vw; align-items: center; }
+  .hero-text { display: flex; flex-direction: column; gap: 2.4vh; }
+  .hero .bench { padding: 28px 24px 14px; }
+  .dish { position: relative; width: min(100%, 52vh); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; }
+  .dish::before {
+    content: ""; position: absolute; inset: -10px; border-radius: 50%;
+    background: repeating-conic-gradient(var(--dish-rim) 0 0.5deg, transparent 0.5deg 7.5deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 7px), #000 calc(50% - 6px) calc(50% - 1px), transparent 50%);
+            mask: radial-gradient(circle, transparent 0 calc(50% - 7px), #000 calc(50% - 6px) calc(50% - 1px), transparent 50%);
+    pointer-events: none;
+  }
+  .dish-inner { position: absolute; inset: 0; border-radius: 50%; background: var(--dish); border: 1px solid var(--dish-rim); box-shadow: 0 0 0 5px var(--sheet), 0 0 0 6px var(--rule), 0 18px 40px -18px var(--shadow); overflow: hidden; }
+  .dish canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .chip { position: absolute; top: 12px; left: 12px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; background: var(--paper); border: 1px solid var(--rule); padding: 3px 7px; color: var(--ink-2); }
+  .plate-tag { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 9px; border-top: 1px dashed var(--rule); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink-2); }
+  .plate-tag b { color: var(--ink); font-weight: 500; }
+
+  /* closing slide: band (dark, or tinted paper in light mode) with a faint Life culture behind it */
+  .slide.band { background: var(--band-bg); justify-content: center; }
+  .band > canvas.culture { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--band-culture); z-index: 0; }
+  .band > :not(canvas) { position: relative; z-index: 1; }
+  .band h1, .band h2, .band strong { color: var(--on-band); }
+  .band p { color: var(--on-band-2); }
+  .band .kicker { color: var(--band-accent); }
+  .band code { background: var(--band-frame); color: var(--band-accent); }
+
+  /* section divider: band (dark, or tinted paper in light mode), huge numeral, section name, a Life culture behind */
+  .slide.divider { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: end; gap: 0 4vw; }
+  .divider .num-big { font-family: var(--f-display); font-variation-settings: "wdth" 125; font-weight: 800; font-size: clamp(5rem, 17vh, 11rem); line-height: 0.78; letter-spacing: -0.05em; color: var(--band-accent); }
+  .divider h2 { font-variation-settings: "wdth" 125; font-weight: 800; font-size: clamp(2.6rem, min(6.0vw, 10.68vh), 7.20rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--on-band); margin-bottom: 1.2vh; }
+  .divider p { color: var(--on-band-2); max-width: 46ch; font-size: clamp(1rem, min(1.5vw, 2.67vh), 1.80rem); }
+  .divider ol { list-style: none; padding: 0; margin-top: 2.4vh; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font: 0.78rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-band-2); }
+  .divider ol li { font: inherit; color: inherit; margin: 0; }
+  .divider ol li::before { position: static; display: inline-block; width: 6px; height: 6px; margin-right: 0.6rem; vertical-align: 0.15em; background: var(--band-accent); }
+
+  /* statement: one idea at masthead scale; <em> gets the accent's dotted underline */
+  .slide.statement { justify-content: center; gap: 3.2vh; }
+  .statement h2 { font-variation-settings: "wdth" 125; font-weight: 800; font-size: clamp(3rem, min(8.4vw, 14.95vh), 10.08rem); line-height: 0.9; letter-spacing: -0.045em; }
+  .statement h2 em { font-style: normal; text-decoration: underline dotted var(--stain); text-decoration-thickness: 0.09em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+  .statement h2 .dot { color: var(--stain); }
+  .statement p { font-size: clamp(1.1rem, min(1.7vw, 3.03vh), 2.04rem); color: var(--ink-2); max-width: 52ch; }
+
+  /* big-number row on a 2 px ink rule (the site's .nums); the figure can be a word or a flag */
+  .nums { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .num { padding: 1rem 1rem 0.3rem 0; min-width: 0; }
+  .num + .num { padding-left: 1rem; border-left: 1px solid var(--rule); }
+  .num b { display: block; font-family: var(--f-display); font-variation-settings: "wdth" 112; font-weight: 780; font-size: clamp(1.9rem, min(3.6vw, 6.41vh), 4.32rem); line-height: 0.98; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 0.55rem; }
+  .num b.mono { font-family: var(--f-mono); font-variation-settings: normal; font-weight: 500; letter-spacing: -0.04em; }
+  .num i { display: block; font-style: normal; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stain-ink); margin-bottom: 0.3rem; }
+  .num span { display: block; font-size: clamp(0.85rem, min(1.05vw, 1.87vh), 1.26rem); line-height: 1.4; color: var(--ink-2); }
+
+  /* annotated command: segments set large on a rule, a mono callout under each; .hl takes the accent */
+  .anno { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; align-items: flex-start; padding: 1.6vh 0; }
+  .anno .seg { display: flex; flex-direction: column; gap: 0.5rem; }
+  .anno .seg b { font-family: var(--f-mono); font-weight: 500; font-size: clamp(1.5rem, min(3.4vw, 6.05vh), 4.08rem); letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); padding-bottom: 0.25rem; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+  .anno .seg i { font-style: normal; font: 500 0.72rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); width: 0; min-width: 100%; }
+  .anno .seg.hl b { color: var(--stain-ink); border-color: var(--stain); }
+  .anno .seg.hl i { color: var(--stain-ink); }
+  /* .anno.keys: single keys (d i w), so each segment is wide enough for its callout */
+  .anno.keys { gap: 0.6rem 1.6rem; }
+  .anno.keys .seg { min-width: 4.6rem; }
+
+  /* visual + text split, and animated cell scenes drawn on the bench (its grid is the cell grid) */
+  .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3vw; align-items: center; }
+  .scene { padding: 0; overflow: hidden; }
+  .scene canvas { display: block; width: 100%; }
+
+  /* ---------- chrome ---------- */
+  .toc a { color: inherit; text-decoration: none; display: block; }
+  .toc a:hover h3, .toc a:focus-visible h3 { color: var(--stain); }
+  .progress { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--stain); transition: width .25s ease; z-index: 10; }
+  .hud { position: fixed; right: 1.4rem; bottom: 1rem; display: flex; gap: 0.5rem; align-items: center; font: 500 0.78rem var(--f-mono); letter-spacing: 0.04em; color: var(--ink-3); z-index: 10; }
+  .hud button { font: 500 0.95rem var(--f-mono); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 2px; width: 2rem; height: 2rem; cursor: pointer; }
+  .hud button:hover { border-color: var(--ink-3); }
+  .hud .theme-btn { width: auto; padding: 0 0.65rem; margin-right: 0.4rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  /* brand mark: logo + name, top right of every slide (from brand.json "mark") */
+  .brand { position: fixed; top: 1.1rem; right: 1.4rem; display: flex; align-items: center; gap: 0.6rem; font: 600 0.8rem var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; z-index: 10; }
+  .brand svg { width: 1.7rem; height: 1.7rem; display: block; }
+  .brand .g { fill: var(--rule); } .brand .c { fill: var(--ink); } .brand .r { fill: var(--stain); }
+  body.on-band .brand { color: var(--on-band-2); }
+  /* embedded in a site page (?embed): the page already carries the brand */
+  html.embed .brand { display: none; }
+  .hint { position: fixed; left: 1.4rem; bottom: 1.1rem; font: 0.72rem var(--f-mono); letter-spacing: 0.04em; color: var(--ink-3); z-index: 10; }
+  body.on-band .hud, body.on-band .hint { color: var(--on-band-2); }
+  body.on-band .hud button { background: var(--band-bg); color: var(--on-band); border-color: var(--band-frame); }
+
+  @media (max-width: 900px) {
+    .g2, .g3, .g4, .arch, .nodes, .hero, .split, .nums, .slide.divider { grid-template-columns: 1fr; }
+    .num + .num { padding-left: 0; border-left: 0; }
+    .slide { padding: 4vh 5vw 10vh; }
+  }
+  /* scroll mode: on phones (and short landscape screens) the deck becomes one scrolling page.
+     The script sets html.scroll from the same media query and marks slides active as they come into view. */
+  html.scroll { overflow-y: auto; height: auto; }
+  html.scroll body { overflow: visible; height: auto; }
+  html.scroll .deck { height: auto; width: 100%; }
+  html.scroll .slide { position: relative; inset: auto; opacity: 1; transform: none; pointer-events: auto; overflow: visible;
+    min-height: 0; padding: 9vh 6vw 7vh; border-bottom: 1px solid var(--rule); transition: none; }
+  html.scroll .slide.title-slide, html.scroll .slide.divider, html.scroll .slide.statement { min-height: 80vh; }
+  html.scroll .progress, html.scroll .hint, html.scroll #prevBtn, html.scroll #nextBtn, html.scroll #counter { display: none; }
+  html.scroll .hud { bottom: 0.8rem; right: 0.8rem; }
+  html.scroll .brand { position: absolute; top: 1rem; right: 6vw; }
+  html.scroll table { display: block; overflow-x: auto; }
+  html.scroll pre { max-width: 100%; overflow-x: auto; }
+  html.scroll .slide > h2 + * { margin-top: 0; }
+  html.scroll .slide.statement h2, html.scroll .title-slide h1 { font-size: min(11vw, 3.4rem); overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media print {
+    html, body { overflow: visible; height: auto; }
+    .slide { position: relative; opacity: 1; transform: none; page-break-after: always; min-height: 100vh; }
+    .hud, .hint, .progress, .copy { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- Title: kicker, h1 (end with <span class="dot">.</span>), one lede. The script adds the dish, seeded
+     with the topic's logo from the x-plate block (draw it with engine/plate-art.py; rows of # and .,
+     up to 54×54). Without the block the dish shows PLATE 78. -->
+<section class="slide title-slide">
+  <span class="kicker">Move78 · learning</span>
+  <h1>Deck title<span class="dot">.</span></h1>
+  <p>One sentence on what the reader will be able to do after these slides.</p>
+  <script type="text/x-plate" data-chip="PLATE TOPIC">
+..#..
+...#.
+.###.
+  </script>
+</section>
+
+<!-- Content slide: h2 first; the script adds a kicker with a live petri badge above it. -->
+<section class="slide">
+  <h2>Cards and code <span class="tag">file.yaml</span></h2>
+  <div class="grid g2">
+<pre><span class="c"># comment</span>
+<span class="k">key</span>: <span class="s">value</span>
+command --flag &lt;arg&gt;</pre>
+    <div class="grid" style="gap:1rem">
+      <div class="card"><h3>Plain card</h3><p>Sheet surface, hairline rule, 2 px corners. Inline <code>code</code> and <kbd>Ctrl</kbd> <kbd>C</kbd>.</p></div>
+      <div class="card key"><h3>Key card</h3><p>The one thing to remember on this slide: ink border, vermilion offset shadow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Workflow and table</h2>
+  <div class="grid g2">
+    <div class="flow">
+      <div><div><p><strong>First step</strong> is numbered in the accent.</p><pre>do-the-thing</pre></div></div>
+      <div><div><p><strong>Next steps</strong> are numbered in ink.</p></div></div>
+    </div>
+    <table>
+      <tr><th>Status</th><th>Means</th></tr>
+      <tr><td><span class="pill bad">Failed</span></td><td>Broken: the accent fill.</td></tr>
+      <tr><td><span class="pill warn">Pending</span></td><td>Waiting: the dashed placeholder stripe.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- Section divider: band (dark, or tinted paper in light mode), huge numeral, the section's name and contents. -->
+<section class="slide divider">
+  <span class="num-big">01</span>
+  <div>
+    <h2>Section</h2>
+    <p>One line on what this part covers.</p>
+    <ol><li>First topic</li><li>Second topic</li><li>Third topic</li></ol>
+  </div>
+</section>
+
+<!-- Statement: the idea everything else hangs on, at masthead scale. -->
+<section class="slide statement">
+  <h2>You <em>declare</em>.<br>The system reconciles<span class="dot">.</span></h2>
+  <p>One or two sentences that unpack it.</p>
+</section>
+
+<section class="slide">
+  <h2>Annotated command and big figures</h2>
+  <div class="anno" aria-label="tool verb thing --flag value">
+    <span class="seg"><b>tool</b><i>the CLI</i></span>
+    <span class="seg hl"><b>verb</b><i>verb</i></span>
+    <span class="seg"><b>thing</b><i>resource</i></span>
+    <span class="seg"><b>--flag value</b><i>flags</i></span>
+  </div>
+  <div class="nums" style="--cols:3">
+    <div class="num"><i>label</i><b>Word</b><span>One line under the figure.</span></div>
+    <div class="num"><b class="mono">-n</b><span>A flag as the figure.</span></div>
+    <div class="num"><b>3</b><span>A number as the figure.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Cell scene beside text</h2>
+  <div class="split">
+    <div class="bench scene"><canvas data-scene="reconcile" aria-label="Three pods are desired; one crashes and the controller creates a new one."></canvas></div>
+    <p>Two or three lines that say what the animation shows.</p>
+  </div>
+</section>
+
+<!-- Closing: a .title-slide that is the last slide becomes the dark band with a Life culture. -->
+<section class="slide title-slide">
+  <span class="kicker">Recap</span>
+  <h1>One line to leave with<span class="dot">.</span></h1>
+  <p>Next steps.</p>
+</section>
+
+</main>
+
+<div class="progress" id="progress"></div>
+<div class="hint">← → / space · B back · T theme · F fullscreen</div>
+<!-- brand:mark --><a class="brand" href="https://moveseventyeight.com" target="_blank" rel="noopener" aria-label="Moveseventyeight"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" aria-hidden="true"><g class="g"><rect x="9" y="9" width="6" height="582"/><rect x="201" y="9" width="6" height="582"/><rect x="393" y="9" width="6" height="582"/><rect x="585" y="9" width="6" height="582"/><rect x="9" y="9" width="582" height="6"/><rect x="9" y="201" width="582" height="6"/><rect x="9" y="393" width="582" height="6"/><rect x="9" y="585" width="582" height="6"/></g><g class="c"><rect x="220" y="28" width="160" height="160"/><rect x="412" y="220" width="160" height="160"/><rect x="28" y="412" width="160" height="160"/><rect x="220" y="412" width="160" height="160"/></g><rect class="r" x="412" y="412" width="160" height="160"/></svg><span>Moveseventyeight</span></a><!-- /brand:mark -->
+<div class="hud">
+  <button id="themeBtn" class="theme-btn"></button>
+  <button id="prevBtn" aria-label="Previous slide">‹</button>
+  <span id="counter"></span>
+  <button id="nextBtn" aria-label="Next slide">›</button>
+</div>
+
+<script>
+/* ---------- Game of Life (B3/S23), plain JavaScript ---------- */
+const PATTERNS = {
+  glider: [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]],
+  blinker: [[0, 1], [1, 1], [2, 1]],
+  toad: [[1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1]],
+  beacon: [[0, 0], [1, 0], [0, 1], [3, 2], [2, 3], [3, 3]],
+  lwss: [[1, 0], [4, 0], [0, 1], [0, 2], [4, 2], [0, 3], [1, 3], [2, 3], [3, 3]],
+  rpent: [[1, 0], [2, 0], [0, 1], [1, 1], [1, 2]],
+  pulsar: (() => {
+    const out = [], a = [2, 3, 4, 8, 9, 10], b = [0, 5, 7, 12]
+    b.forEach((r) => a.forEach((c) => { out.push([c, r]); out.push([r, c]) }))
+    return out
+  })(),
+}
+const GLYPH = {
+  "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+}
+
+class Life {
+  constructor(cols, rows, opts = {}) {
+    this.c = cols; this.r = rows; this.wrap = !!opts.wrap
+    this.a = new Uint8Array(cols * rows); this.b = new Uint8Array(cols * rows); this.age = new Uint16Array(cols * rows)
+    this.mask = null; this.gen = 0; this.alive = 0
+    if (opts.circle) {
+      this.mask = new Uint8Array(cols * rows)
+      const cx = (cols - 1) / 2, cy = (rows - 1) / 2, rad = Math.min(cols, rows) / 2 - 0.6
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) this.mask[y * cols + x] = (x - cx) ** 2 + (y - cy) ** 2 <= rad * rad ? 1 : 0
+    }
+  }
+  set(x, y, v) {
+    const { c, r } = this
+    if (this.wrap) { x = ((x % c) + c) % c; y = ((y % r) + r) % r }
+    if (x < 0 || y < 0 || x >= c || y >= r) return
+    const i = y * c + x
+    if (this.mask && !this.mask[i]) return
+    if (v && !this.a[i]) this.age[i] = 0
+    this.a[i] = v ? 1 : 0
+  }
+  place(p, ox, oy) { p.forEach((q) => this.set(ox + q[0], oy + q[1], 1)) }
+  clear() { this.a.fill(0); this.age.fill(0); this.gen = 0; this.alive = 0 }
+  count() { let n = 0; for (let i = 0; i < this.a.length; i++) n += this.a[i]; return (this.alive = n) }
+  settle() { this.age.fill(10) }
+  step() {
+    const { c, r, a, b, age, mask, wrap } = this
+    let alive = 0
+    for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) {
+      let n = 0
+      for (let dy = -1; dy <= 1; dy++) {
+        let yy = y + dy
+        if (wrap) yy = (yy + r) % r; else if (yy < 0 || yy >= r) continue
+        for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue
+          let xx = x + dx
+          if (wrap) xx = (xx + c) % c; else if (xx < 0 || xx >= c) continue
+          n += a[yy * c + xx]
+        }
+      }
+      const i = y * c + x, was = a[i]
+      let v = was ? n === 2 || n === 3 : n === 3
+      if (mask && !mask[i]) v = false
+      b[i] = v ? 1 : 0
+      if (v) { age[i] = was ? Math.min(age[i] + 1, 60000) : 0; alive++ } else age[i] = 0
+    }
+    this.a = b; this.b = a; this.gen++; this.alive = alive
+  }
+}
+
+const centerOn = (L, p) => {
+  let w = 0, h = 0
+  p.forEach((q) => { w = Math.max(w, q[0] + 1); h = Math.max(h, q[1] + 1) })
+  L.place(p, Math.floor((L.c - w) / 2), Math.floor((L.r - h) / 2))
+}
+const SEEDS = {
+  // The number 78, drawn in cells, with a glider in two corners.
+  "78": (L) => {
+    const s = Math.max(1, Math.floor(L.c / 17)), gw = 11 * s, gh = 7 * s
+    const ox = Math.floor((L.c - gw) / 2), oy = Math.floor((L.r - gh) / 2)
+    ;["7", "8"].forEach((ch, k) => {
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (GLYPH[ch][y][x] === "1")
+        for (let sy = 0; sy < s; sy++) for (let sx = 0; sx < s; sx++) L.set(ox + k * 6 * s + x * s + sx, oy + y * s + sy, 1)
+    })
+    const q = Math.floor(L.c * 0.22)
+    L.place(PATTERNS.glider, q, q)
+    L.place([[1, 2], [2, 1], [0, 0], [1, 0], [2, 0]], L.c - q - 3, L.r - q - 3)
+  },
+  beacon2: (L) => { L.place(PATTERNS.beacon, 1, 1); L.place(PATTERNS.beacon, L.c - 5, L.r - 5) },
+  fleet: (L) => {
+    for (let k = 0; k < Math.floor(L.c / 14); k++) L.place(k % 2 ? PATTERNS.lwss : PATTERNS.glider, k * 14 + 2, (k * 5) % Math.max(5, L.r - 5))
+  },
+}
+const seedBy = (name) => SEEDS[name] || ((L) => centerOn(L, PATTERNS[name] || PATTERNS.blinker))
+/** A seed drawn as rows of '#' (alive) and '.' (empty), centred on the plate. */
+const seedFromArt = (art) => {
+  const rows = art.trim().split("\n").map((r) => r.trim())
+  const cells = []
+  rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === "#") cells.push([x, y]) }))
+  const minX = Math.min(...cells.map((q) => q[0])), minY = Math.min(...cells.map((q) => q[1]))
+  const trimmed = cells.map(([x, y]) => [x - minX, y - minY])
+  return (L) => centerOn(L, trimmed)
+}
+
+const colors = {}
+function readTokens() {
+  const cs = getComputedStyle(document.documentElement)
+  colors.cell = cs.getPropertyValue("--cell").trim()
+  colors.fresh = cs.getPropertyValue("--cell-new").trim()
+  colors.night = cs.getPropertyValue("--night-cell").trim()
+  colors.band = cs.getPropertyValue("--band-cell").trim()
+  colors.ink = cs.getPropertyValue("--ink").trim()
+  colors.ink3 = cs.getPropertyValue("--ink-3").trim()
+  colors.rule = cs.getPropertyValue("--rule").trim()
+  colors.stainInk = cs.getPropertyValue("--stain-ink").trim()
+}
+
+const plates = new Set()
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches
+
+/** A canvas culture. Only plates on the active slide run; all share one animation loop. */
+class Plate {
+  constructor(cv, o) {
+    this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o
+    this.last = 0; this.fresh = true; this.stale = 0; this.lastAlive = -1
+    plates.add(this)
+    this.resize()
+    if (o.interactive) cv.addEventListener("pointerdown", (e) => {
+      const r = cv.getBoundingClientRect(), L = this.life
+      L.place(PATTERNS.rpent, Math.floor(((e.clientX - r.left) / r.width) * L.c) - 1, Math.floor(((e.clientY - r.top) / r.height) * L.r) - 1)
+      L.count(); this.draw()
+    })
+  }
+  get running() { return !reducedMotion && this.cv.closest(".slide")?.classList.contains("active") }
+  resize() {
+    const rect = this.cv.getBoundingClientRect()
+    const w = Math.round(rect.width), h = Math.round(rect.height)
+    if (w < 4 || h < 4) return
+    const dpr = Math.min(devicePixelRatio || 1, 2)
+    this.w = w; this.h = h
+    this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr)
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const cols = this.o.cols || Math.max(8, Math.floor(w / (this.o.cell || 8)))
+    const rows = this.o.rows || (this.o.cols ? cols : Math.max(6, Math.floor(h / (this.o.cell || 8))))
+    this.pw = w / cols; this.ph = h / rows
+    if (this.life && this.life.c === cols && this.life.r === rows) return this.draw()
+    this.life = new Life(cols, rows, { wrap: this.o.wrap, circle: this.o.circle })
+    this.reseed()
+  }
+  reseed() {
+    this.life.clear(); this.o.seed(this.life); this.life.settle(); this.life.count()
+    this.fresh = true; this.stale = 0; this.draw()
+  }
+  draw() {
+    const L = this.life
+    if (!L) return
+    const { ctx, pw, ph } = this
+    ctx.clearRect(0, 0, this.w, this.h)
+    const gap = Math.min(pw, ph) > 5 ? 1 : 0.5
+    // Cells born in the last two generations are drawn in the accent.
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.fillStyle = pass ? colors.fresh : this.o.tone === "night" ? colors.night : this.o.tone === "band" ? colors.band : colors.cell
+      for (let y = 0; y < L.r; y++) for (let x = 0; x < L.c; x++) {
+        const i = y * L.c + x
+        if (L.a[i] && (L.age[i] <= 2) === !!pass) ctx.fillRect(x * pw + gap / 2, y * ph + gap / 2, Math.max(1, pw - gap), Math.max(1, ph - gap))
+      }
+    }
+    this.o.onTick?.(L)
+  }
+  tick(t) {
+    if (!this.running || !this.life) return
+    const interval = this.o.interval || 400
+    if (this.fresh) { this.fresh = false; this.last = t + (this.o.hold || 0) - interval; return }
+    if (t - this.last < interval) return
+    this.last = t
+    this.life.step()
+    // Revive a culture that died, froze, or ran past its limit.
+    this.stale = this.life.alive === this.lastAlive ? this.stale + 1 : 0
+    this.lastAlive = this.life.alive
+    if (!this.life.alive || this.stale > 60 || (this.o.limit && this.life.gen > this.o.limit)) return this.reseed()
+    this.draw()
+  }
+}
+/* ---------- cell scenes: scripted diagrams drawn in Life cells ----------
+   A pod is a 2×2 block, Life's simplest still life. Newborn cells are vermilion, settled ones ink.
+   Each scene has a grid size, a loop period (ms), a `still` time shown under reduced motion,
+   and draw(g, t) with t in ms since the slide opened, modulo the period. */
+const ramp = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)))
+const POD = [[0, 0], [1, 1], [1, 0], [0, 1]]
+
+class Painter {
+  constructor(ctx, u) { this.ctx = ctx; this.u = u }
+  cell(x, y, color) {
+    const { ctx, u } = this, gap = u > 6 ? 1.5 : 0.5
+    ctx.fillStyle = color
+    ctx.fillRect(x * u + gap / 2, y * u + gap / 2, u - gap, u - gap)
+  }
+  /** A pod at (x, y): `n` of its 4 cells (0 to 4), fresh ones in the accent. */
+  pod(x, y, n = 4, fresh = false) {
+    POD.slice(0, Math.round(n)).forEach(([dx, dy]) => this.cell(x + dx, y + dy, fresh ? colors.fresh : colors.cell))
+  }
+  /** Dashed outline where a pod was or will be. */
+  ghost(x, y) {
+    const { ctx, u } = this
+    ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = colors.ink3; ctx.lineWidth = 1
+    ctx.strokeRect(x * u + 1.5, y * u + 1.5, 2 * u - 3, 2 * u - 3); ctx.restore()
+  }
+  box(x, y, w, h, color = colors.ink, width = 2) {
+    const { ctx, u } = this
+    ctx.strokeStyle = color; ctx.lineWidth = width
+    ctx.strokeRect(x * u + width / 2, y * u + width / 2, w * u - width, h * u - width)
+  }
+  line(x1, y1, x2, y2, color = colors.ink3) {
+    const { ctx, u } = this
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5
+    ctx.beginPath(); ctx.moveTo(x1 * u, y1 * u); ctx.lineTo(x2 * u, y2 * u); ctx.stroke()
+  }
+  /** Mono label with its baseline on grid line y. */
+  text(x, y, s, color = colors.ink3, align = "left") {
+    const { ctx, u } = this
+    ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "alphabetic"
+    ctx.font = `500 ${Math.max(10, Math.round(u * 0.62))}px "IBM Plex Mono", ui-monospace, monospace`
+    ctx.fillText(s.toUpperCase(), x * u, y * u - u * 0.22)
+  }
+}
+
+const SCENES = {
+  // One pod of three dies; the controller observes 2 ≠ 3 and starts a new one elsewhere.
+  reconcile: {
+    cols: 24, rows: 10, period: 9000, still: 6200,
+    draw(g, t) {
+      const slots = [[3, 5], [8, 5], [13, 5], [18, 5]]
+      const dying = 1 - ramp(t, 2000, 3000), born = ramp(t, 5000, 5800), settled = t > 7400
+      const running = 2 + (dying > 0 ? 1 : 0) + (born >= 1 ? 1 : 0)
+      g.box(1, 3, 22, 5, colors.rule, 1)
+      g.text(1, 3, "nodes")
+      g.pod(...slots[0]); g.pod(...slots[2])
+      if (dying > 0) g.pod(...slots[1], 4 * dying)
+      else { g.ghost(...slots[1]); if (t < 5000) g.text(9, 9.6, "crashed", colors.stainInk, "center") }
+      if (born > 0) g.pod(...slots[3], 4 * born, !settled)
+      else if (t > 4000) g.ghost(...slots[3])
+      const stage = t < 3000 ? "observe" : t < 5000 ? "compare: 2 ≠ 3" : t < 7400 ? "act: create pod" : "observe"
+      g.text(1, 1.8, `desired 3 · running ${running}`, running < 3 ? colors.stainInk : colors.ink)
+      g.text(23, 1.8, stage, colors.ink, "right")
+    },
+  },
+  // Rolling update: one v2 pod surges in, becomes ready, then one v1 pod goes; four times.
+  rolling: {
+    cols: 24, rows: 12, period: 11000, still: 4600,
+    draw(g, t) {
+      let v1 = 0, v2 = 0
+      g.text(2, 2.6, "replicaset v1"); g.text(2, 7.6, "replicaset v2")
+      for (let k = 0; k < 4; k++) {
+        const s = 800 + k * 2000, x = 2 + k * 4
+        const born = ramp(t, s, s + 500), gone = ramp(t, s + 1100, s + 1600)
+        if (gone < 1) { g.pod(x, 3, 4 * (1 - gone)); v1++ } else g.ghost(x, 3)
+        if (born > 0) { g.pod(x, 8, 4 * born, t < s + 1600); v2++ } else g.ghost(x, 8)
+      }
+      g.text(22, 4.6, `${v1}/4`, colors.ink, "right"); g.text(22, 9.6, `${v2}/4`, v2 ? colors.stainInk : colors.ink3, "right")
+      g.text(22, 11.8, "maxSurge 1 · maxUnavailable 0", colors.ink3, "right")
+    },
+  },
+  // A Service sends traffic to the pods whose labels match its selector, and to no others.
+  service: {
+    cols: 26, rows: 14, period: 2400, still: 1100,
+    draw(g, t) {
+      const pods = [[18, 2], [18, 6], [18, 10]]
+      g.box(4, 5.5, 7, 3)
+      g.text(7.5, 7.6, "svc web", colors.ink, "center")
+      g.text(4, 5.2, "selector app=web")
+      g.line(0, 7, 4, 7)
+      pods.forEach(([x, y]) => { g.line(11, 7, x, y + 1); g.pod(x, y); g.text(x + 2.6, y + 1.7, "app=web") })
+      g.pod(12, 11); g.text(11.4, 13.9, "app=db", colors.ink3)
+      // Packets: one in from the left, then one along each route in turn.
+      const p = t / this.period
+      g.cell(Math.floor(p * 4), 6.5, colors.fresh)
+      pods.forEach(([x, y], k) => {
+        const q = (p + k / 3) % 1, px = 11 + (x - 11) * q, py = 7 + (y + 1 - 7) * q
+        g.cell(Math.floor(px), Math.floor(py - 0.5), colors.fresh)
+      })
+    },
+  },
+}
+
+/** Plays a scene on a canvas; shares the plates loop and restarts each time its slide opens. */
+class Scene {
+  constructor(cv) {
+    this.cv = cv; this.ctx = cv.getContext("2d"); this.s = SCENES[cv.dataset.scene]; this.t0 = null; this.t = this.s.still
+    cv.style.aspectRatio = `${this.s.cols} / ${this.s.rows}`
+    plates.add(this)
+    this.resize()
+  }
+  get running() { return !reducedMotion && this.cv.closest(".slide")?.classList.contains("active") }
+  resize() {
+    const w = Math.round(this.cv.getBoundingClientRect().width)
+    if (w < 4) return
+    const dpr = Math.min(devicePixelRatio || 1, 2), u = w / this.s.cols
+    this.w = w; this.h = Math.round(u * this.s.rows)
+    this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(this.h * dpr)
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    this.g = new Painter(this.ctx, u)
+    // The bench's graph paper becomes the scene's cell grid.
+    this.cv.parentElement.style.backgroundSize = `${u}px ${u}px`
+    this.draw()
+  }
+  draw() {
+    if (!this.g) return
+    this.ctx.clearRect(0, 0, this.w, this.h)
+    this.s.draw(this.g, this.t)
+  }
+  tick(t) {
+    if (!this.running) { this.t0 = null; return }
+    if (this.t0 === null) this.t0 = t
+    this.t = (t - this.t0) % this.s.period
+    this.draw()
+  }
+}
+
+/* ---- scenes: unix ---- */
+const smooth = (p) => p * p * (3 - 2 * p)
+/** A text line as a bar of `n` cells starting at (x, y); x may be fractional while it moves. */
+const bar = (g, x, y, n, color) => { for (let i = 0; i < n; i++) g.cell(x + i, y, color) }
+const UNIX_SCENES = {
+  // grep ERROR | sort | uniq -c: info and warn lines drop out, errors group by kind, then collapse into counts.
+  pipeline: {
+    cols: 30, rows: 14, period: 10000, still: 8000,
+    draw(g, t) {
+      const X = [1, 8, 15, 22], LEN = { db: 4, net: 2, info: 3, warn: 3 }
+      const input = ["db", "info", "net", "db", "warn", "db", "net"]
+      ;["app.log", "grep error", "sort", "uniq -c"].forEach((h, k) => { g.box(X[k], 3, 6, 9, colors.rule, 1); g.text(X[k], 2.9, h, k ? colors.ink : colors.ink3) })
+      ;[7.5, 14.5, 21.5].forEach((x) => g.text(x, 8, "|", colors.ink3, "center"))
+      input.forEach((k, r) => bar(g, X[0] + 1, 4 + r, LEN[k], k === "db" || k === "net" ? colors.cell : colors.rule))
+      // One stage hands its lines to the next: each line slides over, newborn in the accent, then settles.
+      const flow = (moves, t0) => moves.forEach(([fx, fy, tx, ty, n, drop], j) => {
+        const s = t0 + j * 110, p = ramp(t, s, s + 800)
+        if (p <= 0) return
+        const e = smooth(p)
+        if (drop) bar(g, fx + (tx - fx) * e, fy, Math.round(n * (1 - p)), colors.rule)
+        else bar(g, fx + (tx - fx) * e, fy + (ty - fy) * e, n, t < s + 1400 ? colors.fresh : colors.cell)
+      })
+      const errors = input.map((k, r) => [k, r]).filter(([k]) => k === "db" || k === "net")
+      flow(input.map((k, r) => {
+        const out = errors.findIndex(([, rr]) => rr === r)
+        return out < 0 ? [X[0] + 1, 4 + r, X[1], 4 + r, LEN[k], true] : [X[0] + 1, 4 + r, X[1] + 1, 4 + out, LEN[k]]
+      }), 800)
+      const sorted = [...errors].sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1])
+      flow(errors.map(([k, r], j) => [X[1] + 1, 4 + j, X[2] + 1, 4 + sorted.findIndex(([, rr]) => rr === r), LEN[k]]), 2800)
+      flow(sorted.map(([k], j) => [X[2] + 1, 4 + j, X[3] + 2, k === "db" ? 4 : 5, LEN[k]]), 4800)
+      // uniq -c prints each count once its last line has arrived.
+      if (t > 4800 + 2 * 110 + 800) g.text(X[3] + 1.5, 4.95, "3", colors.stainInk, "center")
+      if (t > 4800 + 4 * 110 + 800) g.text(X[3] + 1.5, 5.95, "2", colors.stainInk, "center")
+      g.text(1, 13.7, "solid: errors · faint: info, warn")
+      g.text(29, 13.7, "3 db · 2 net", colors.stainInk, "right")
+    },
+  },
+  // SIGTERM lets a process delete its temp file and lock before it exits; SIGKILL removes it and leaves both behind.
+  signals: {
+    cols: 30, rows: 12, period: 8000, still: 6000,
+    draw(g, t) {
+      const lanes = [{ y: 2, label: "kill 4242", term: true }, { y: 7, label: "kill -9 4242", term: false }]
+      lanes.forEach(({ y, label, term }) => {
+        g.text(1, y + 1.45, label, colors.ink)
+        const hit = 1500, packet = ramp(t, 600, hit)
+        if (packet > 0 && packet < 1) g.cell(6 + 5 * smooth(packet), y + 0.5, colors.fresh)
+        // The process: two pods side by side. Its temp file (two cells) and lock (one cell) sit to the right.
+        const proc = term ? 4 * (1 - ramp(t, 2900, 3500)) : t < hit ? 4 : 0
+        if (proc > 0) { g.pod(12, y, proc); g.pod(14, y, proc) } else { g.ghost(12, y); g.ghost(14, y) }
+        const tmp = term ? t < 1900 : true, lock = term ? t < 2400 : true
+        if (tmp) bar(g, 18, y + 0.5, 2, !term && t > hit ? colors.fresh : colors.cell)
+        if (lock) g.cell(21, y + 0.5, !term && t > hit ? colors.fresh : colors.cell)
+        g.text(18, y + 3.4, "tmp"); g.text(21, y + 3.4, "lock")
+        const status = t < hit ? "running" : term ? (t < 3500 ? "cleaning up" : "exited clean") : "killed"
+        g.text(29, y + 1.45, status, t > hit && !term ? colors.stainInk : colors.ink, "right")
+      })
+      g.text(1, 11.7, "sigterm: clean up, then exit · sigkill: gone at once")
+    },
+  },
+}
+Object.assign(SCENES, UNIX_SCENES)
+/* ---- end scenes: unix ---- */
+
+function loop(t) { plates.forEach((p) => p.tick(t)); requestAnimationFrame(loop) }
+
+/* ---- scenes: lazyvim ---- */
+const LAZYVIM_SCENES = {
+  // ciw: the cursor sits in a word, `c i w` selects the inner word, its cells die,
+  // Insert mode grows a new word in vermilion, Esc settles it to ink.
+  ciw: {
+    cols: 26, rows: 12, period: 9000, still: 4600,
+    draw(g, t) {
+      const { ctx, u } = g
+      const typed = t < 1000 ? "" : t < 1500 ? "c" : t < 2000 ? "c i" : "c i w"
+      const dying = ramp(t, 2600, 3400), growing = ramp(t, 3600, 5200), settled = t > 6000
+      const newLen = 8, shift = growing > 0 ? 2 : 0
+      const word = (x, n, color) => { for (let k = 0; k < n; k++) { g.cell(x + k, 5, color); g.cell(x + k, 6, color) } }
+      g.text(1, 2, "normal mode", colors.ink3)
+      g.text(25, 2, typed ? `keys: ${typed}` : "keys:", typed ? colors.stainInk : colors.ink3, "right")
+      word(2, 3, colors.cell)
+      // The changed word: 6 old cells die from the right, then up to 8 new ones are born.
+      if (dying < 1) word(7, Math.round(6 * (1 - dying)), colors.cell)
+      else word(7, Math.round(newLen * growing), settled ? colors.cell : colors.fresh)
+      word(15 + shift, 4, colors.cell)
+      word(21 + shift, 2, colors.cell)
+      // Cursor on the word, then the inner-word selection the operator acts on.
+      if (t < 2000 && Math.floor(t / 400) % 2 === 0) g.box(9, 4.6, 1, 2.8, colors.stainInk, 2)
+      if (t >= 2000 && t < 3400) {
+        ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = colors.stainInk; ctx.lineWidth = 1.5
+        ctx.strokeRect(7 * u - 2, 4.6 * u, 6 * u + 4, 2.8 * u); ctx.restore()
+        g.text(10, 9, "iw = inner word", colors.stainInk, "center")
+      }
+      const mode = t < 3400 ? "" : t < 5600 ? "-- insert --" : "esc · back to normal"
+      if (mode) g.text(1, 9, mode, t < 5600 ? colors.stainInk : colors.ink)
+      g.text(1, 11.6, "c change · i inside · w word")
+    },
+  },
+  // which-key: Space opens the leader groups, then `g` opens the git group.
+  whichkey: {
+    cols: 26, rows: 14, period: 8000, still: 5200,
+    draw(g, t) {
+      const groups = [["f", "file / find"], ["s", "search"], ["c", "code"], ["g", "git"], ["b", "buffer"],
+        ["x", "diagnostics"], ["u", "ui toggles"], ["w", "windows"], ["q", "quit / session"], ["⇥", "tabs"]]
+      const git = [["g", "lazygit"], ["b", "blame line"], ["l", "log"], ["h", "hunks…"]]
+      const pressed = t > 600, gPressed = t > 3600
+      g.box(1, 6, 6, 2, pressed ? colors.stainInk : colors.ink, 2)
+      g.text(4, 7.7, "space", pressed ? colors.stainInk : colors.ink, "center")
+      g.text(1, 1, "<leader> · wait", colors.ink3)
+      groups.forEach(([key, name], k) => {
+        const y = 2 + k, born = 900 + k * 160
+        if (t < born) return
+        g.line(7, 7, 10, y + 0.5, colors.rule)
+        const hot = gPressed && key === "g"
+        g.cell(10, y, t < born + 600 || hot ? colors.fresh : colors.cell)
+        g.text(11.4, y + 1, key, hot ? colors.stainInk : colors.ink)
+        g.text(12.6, y + 1, name, hot ? colors.stainInk : colors.ink3)
+      })
+      if (gPressed) {
+        g.text(25, 1, "then g → git", colors.stainInk, "right")
+        git.forEach(([key, name], k) => {
+          const y = 4 + k, born = 3800 + k * 200
+          if (t < born) return
+          g.line(14.2, 5.5, 19, y + 0.5, colors.rule)
+          g.cell(19, y, t < born + 600 ? colors.fresh : colors.cell)
+          g.text(20.4, y + 1, `g${key}`, colors.ink)
+          g.text(21.8, y + 1, name, colors.ink3)
+        })
+      }
+    },
+  },
+}
+Object.assign(SCENES, LAZYVIM_SCENES)
+
+/* ---- scenes: autonomo ---- */
+/** Moves `n` cells from (fx, fy) to (tx, ty) between times a and b; fresh while moving. */
+const glide = (g, t, a, b, fx, fy, tx, ty, n, color) => {
+  const e = smooth(ramp(t, a, b))
+  bar(g, fx + (tx - fx) * e, fy + (ty - fy) * e, n, color ?? (t > a && t < b + 600 ? colors.fresh : colors.cell))
+}
+const AUTONOMO_SCENES = {
+  // An invoice to a Spanish company: 1.000 base + 210 IVA − 150 retención. The client pays 1.060;
+  // the IVA leaves in your 303, the retención was paid by the client in its 111. One cell = 50 €.
+  factura: {
+    cols: 30, rows: 14, period: 11000, still: 9000,
+    draw(g, t) {
+      g.text(1, 1.8, "factura a una empresa española", colors.ink)
+      // Base: 20 cells born left to right. The last 3 are the retención and drop to the client's lane.
+      const base = Math.round(20 * ramp(t, 300, 1500)), baseColor = t < 2400 ? colors.fresh : colors.cell
+      bar(g, 1, 4, Math.min(base, 17), baseColor)
+      if (t < 2900) bar(g, 18, 4, Math.max(0, base - 17), baseColor)
+      else glide(g, t, 2900, 3900, 18, 4, 18, 11, 3)
+      if (t > 300) g.text(1, 3.8, "base 1.000")
+      if (t > 2900) { g.text(29, 3.8, "− irpf 150", colors.stainInk, "right"); g.text(1, 11.9, "retención: la ingresa el cliente (111)") }
+      // IVA: 4 cells after the base. The client pays 1.060; then the IVA leaves in your 303.
+      if (t > 1700) g.text(21, 2.8, "+ iva 210", colors.stainInk)
+      if (t < 5600) bar(g, 21, 4, Math.round(4 * ramp(t, 1700, 2300)), t < 3200 ? colors.fresh : colors.cell)
+      else glide(g, t, 5600, 6600, 21, 4, 21, 8, 4)
+      if (t > 4400) g.text(29, 6.2, "cobras 1.060", colors.ink, "right")
+      if (t > 5600) g.text(1, 8.9, "iva: lo ingresas tú en el 303")
+      if (t > 7400) g.text(1, 6.2, "queda 850 para irpf, cuota y tú", colors.stainInk)
+      g.text(1, 13.7, "1 celda = 50 €")
+    },
+  },
+  // A quarter: IVA charged on sales piles up, IVA paid on purchases too; on day 20 they cancel
+  // pairwise and the difference goes to Hacienda.
+  iva: {
+    cols: 30, rows: 14, period: 11000, still: 9600,
+    draw(g, t) {
+      const months = ["ene", "feb", "mar", "abr 1-20"]
+      months.forEach((m, k) => g.text(9 + k * 5, 1.8, m, k === 3 ? colors.stainInk : colors.ink3))
+      const cursor = 9 + 20 * ramp(t, 200, 6000)
+      g.line(cursor, 2.2, cursor, 9, colors.rule)
+      g.text(1, 4.9, "repercutido", colors.ink); g.text(1, 7.9, "soportado", colors.ink)
+      const sales = [[800, 6], [2600, 4], [4400, 5]], buys = [[1600, 2], [3500, 1], [5200, 2]]
+      const pile = (events, y, cancel) => {
+        let x = 9
+        events.forEach(([at, n]) => {
+          for (let i = 0; i < n; i++, x++) {
+            if (t < at) continue
+            if (y === 4 && x - 9 >= cancel && t > 7600) continue // the owed cells are gliding to Hacienda
+            const gone = x - 9 < cancel && t > 6800
+            g.cell(x, y, gone ? colors.rule : t < at + 700 ? colors.fresh : colors.cell)
+          }
+        })
+      }
+      // The 5 soportado cells cancel 5 repercutido cells; the other 10 are owed.
+      pile(sales, 4, 5); pile(buys, 7, 5)
+      if (t > 6800) {
+        g.text(9, 10.4, "se compensan 5", colors.ink3)
+        glide(g, t, 7600, 8600, 14, 4, 9, 11, 10, t < 9600 ? colors.fresh : colors.cell)
+        if (t > 8600) g.text(29, 11.9, "303: ingresas 10", colors.stainInk, "right")
+      }
+      g.text(1, 13.7, "iva cobrado − iva pagado = lo que ingresas")
+    },
+  },
+  // The year as twelve months; a cursor sweeps it and each deadline is born as it passes.
+  year: {
+    cols: 46, rows: 16, period: 13000, still: 12900,
+    draw(g, t) {
+      const X0 = 9, W = 3, M = "efmamjjasond"
+      const now = 12 * ramp(t, 400, 12000)
+      ;[...M].forEach((m, k) => g.text(X0 + k * W + 1, 2, m, Math.floor(now) === k ? colors.stainInk : colors.ink3))
+      const rows = [
+        ["cuota reta", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((k) => [k, 2])],
+        ["303 · 130", [[0, 1], [3, 1], [6, 1], [9, 1]]],
+        ["349 (ue)", [[0, 1], [3, 1], [6, 1], [9, 1]]],
+        ["390 iva año", [[0, 2]]],
+        ["347", [[1, 2]]],
+        ["721 cripto", [[2, 2]]],
+        ["renta", [[3, 0], [3, 1], [3, 2], [4, 0], [4, 1], [4, 2], [5, 0], [5, 1], [5, 2]]],
+      ]
+      rows.forEach(([label, hits], r) => {
+        const y = 4 + r * 1.6
+        g.text(1, y + 0.9, label, r === 1 ? colors.ink : colors.ink3)
+        hits.forEach(([m, d]) => {
+          const at = m + (d + 1) / W
+          g.cell(X0 + m * W + d, y, now < at ? colors.rule : now - at < 0.5 ? colors.fresh : colors.cell)
+        })
+      })
+      const cx = X0 + now * W
+      g.line(cx, 2.4, cx, 15, colors.stainInk)
+      g.text(45, 15.6, "enero, abril, julio, octubre: tu semana de impuestos", colors.ink3, "right")
+    },
+  },
+  // Home office: a 12 m² study in an 80 m² flat is 15%; supplies are deductible at 30% of that share.
+  casa: {
+    cols: 34, rows: 15, period: 11000, still: 9500,
+    draw(g, t) {
+      g.text(1, 1.8, "piso 80 m²", colors.ink)
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 10; x++) {
+        const k = y * 10 + x, born = 200 + k * 12
+        if (t < born) continue
+        const office = x >= 7 && y < 4
+        g.cell(1 + x, 3 + y, office && t > 1600 ? colors.fresh : t < born + 500 ? colors.fresh : colors.cell)
+      }
+      if (t > 1600) g.text(1, 13, "despacho 12 m² = 15%", colors.stainInk)
+      // Supplies: 40 cells of 25 € = 1.000 € a year. 6 cells are the office's 15%; 30% of that is ~2.
+      if (t > 3000) g.text(14, 1.8, "luz, agua, gas, internet: 1.000 €/año", colors.ink)
+      for (let k = 0; k < 40; k++) {
+        const x = 14 + (k % 20), y = 3 + Math.floor(k / 20), born = 3000 + k * 25
+        if (t < born) continue
+        const share = k >= 34, keep = k >= 38
+        let c = t < born + 500 ? colors.fresh : colors.cell
+        if (share && t > 4600) c = colors.fresh
+        if (t > 4600 && !share) c = colors.rule
+        if (share && !keep && t > 6400) c = colors.rule
+        g.cell(x, y, c)
+      }
+      if (t > 4600) g.text(14, 7, "× 15% afecto = 150 €", colors.ink)
+      if (t > 6400) g.text(14, 8.6, "× 30% = 45 € deducibles", colors.stainInk)
+      g.text(14, 13, "alquiler, ibi, comunidad: el 15% entero")
+    },
+  },
+  // Progressive IRPF (state + Madrid 2026): each column is 2.000 € of base liquidable, ten cells tall;
+  // the top cells, one per 10% of marginal rate (rounded), are what the tax takes. Base 50.000 €.
+  irpf: {
+    cols: 32, rows: 16, period: 10000, still: 9000,
+    draw(g, t) {
+      const BANDS = [[12450, 18], [13362.22, 20.5], [19004.63, 22.7], [20200, 24.8], [35200, 27.8], [35425.68, 31.3], [57320.4, 35.9], [60000, 39]]
+      const rate = (v) => (BANDS.find(([top]) => v < top) ?? [0, 43])[1]
+      const X0 = 3, BOTTOM = 13, N = 25
+      for (let k = 0; k < N; k++) {
+        const born = 300 + k * 160
+        if (t < born) continue
+        const taxed = Math.round(rate(k * 2000 + 1000) / 10), showTax = t > 5000 + k * 60
+        for (let h = 0; h < 10; h++) {
+          const top = h < taxed
+          g.cell(X0 + k, BOTTOM - 10 + h, top && showTax ? colors.fresh : colors.cell) // vermilion is only the tax
+        }
+      }
+      ;[[0, "0"], [12450, "12k"], [20200, "20k"], [35200, "35k"], [50000, "50k"]].forEach(([v, s]) => g.text(X0 + v / 2000, 14.4, s, colors.ink3, v ? "center" : "left"))
+      ;[[0, "18%"], [13362, "22,7%"], [20200, "27,8%"], [35426, "35,9%"]].forEach(([v, s]) => { if (t > 5000 + (v / 2000) * 60) g.text(X0 + v / 2000, 2.6, s, colors.stainInk) })
+      g.text(1, 1.2, "base liquidable 50.000 € · madrid 2026", colors.ink)
+      if (t > 7000) g.text(31, 15.8, "cuota ≈ 12.400 € · media 24,9 %", colors.stainInk, "right")
+      g.text(1, 15.8, "columna = 2.000 €")
+    },
+  },
+}
+Object.assign(SCENES, AUTONOMO_SCENES)
+/* ---- end scenes: autonomo ---- */
+
+/* ---------- deck ---------- */
+const slides = [...document.querySelectorAll(".slide")]
+const counter = document.getElementById("counter")
+const progress = document.getElementById("progress")
+const deckName = document.title.split(":")[0].trim()
+const pad = (n) => String(n).padStart(2, "0")
+const BADGES = [["glider", 7, 420, true], ["blinker", 7, 500], ["toad", 8, 500], ["beacon2", 9, 450], ["pulsar", 15, 400], ["rpent", 15, 300]]
+
+/** Turns a slide into a band (follows the theme) with a faint fleet culture behind it. */
+function band(s, cell) {
+  s.classList.add("band")
+  const cv = document.createElement("canvas")
+  cv.className = "culture"; cv.setAttribute("aria-hidden", "true")
+  s.prepend(cv)
+  requestAnimationFrame(() => new Plate(cv, { seed: seedBy("fleet"), cell, wrap: true, tone: "band", interval: 220 }))
+}
+
+readTokens()
+slides.forEach((s, i) => {
+  const isTitle = s.classList.contains("title-slide")
+  s.querySelectorAll("canvas[data-scene]").forEach((cv) => requestAnimationFrame(() => new Scene(cv)))
+  if (s.classList.contains("divider")) band(s, 12)
+  else if (isTitle && i === slides.length - 1 && i > 0) band(s, 10)
+  else if (isTitle) {
+    // Opening slide: the dish on the bench, seeded with the deck's logo art (or 78 when there is none).
+    const art = s.querySelector('script[type="text/x-plate"]')
+    const text = document.createElement("div")
+    text.className = "hero-text"
+    text.append(...s.children)
+    const bench = document.createElement("div")
+    bench.className = "bench"
+    bench.innerHTML = `<div class="dish"><div class="dish-inner"><canvas aria-label="Game of Life plate, tap to seed"></canvas></div><span class="chip">${art?.dataset.chip || "PLATE 78"}</span></div>` +
+      '<div class="plate-tag"><span>gen <b class="gen">0000</b> · <b class="alive">000</b> alive</span><span>tap to seed</span></div>'
+    const hero = document.createElement("div")
+    hero.className = "hero"
+    hero.append(text, bench)
+    s.append(hero)
+    const gen = bench.querySelector(".gen"), alive = bench.querySelector(".alive")
+    requestAnimationFrame(() => new Plate(bench.querySelector("canvas"), {
+      seed: art ? seedFromArt(art.textContent) : seedBy("78"), cols: 81, circle: true, interval: 120,
+      // A logo collapses within a few generations: hold it 4 s, and redraw it every 300 generations.
+      hold: art ? 4000 : 1400, limit: art ? 300 : 900, interactive: true,
+      onTick: (L) => { gen.textContent = String(L.gen).padStart(4, "0"); alive.textContent = String(L.alive).padStart(3, "0") },
+    }))
+  } else if (s.querySelector(":scope > h2") && !s.querySelector(":scope > .kicker")) {
+    const [seed, cols, interval, wrap] = BADGES[i % BADGES.length]
+    const k = document.createElement("div")
+    k.className = "kicker"
+    k.innerHTML = `<canvas aria-hidden="true"></canvas><span>${deckName} · <b>${pad(i + 1)}</b> / ${pad(slides.length)}</span>`
+    s.prepend(k)
+    requestAnimationFrame(() => new Plate(k.querySelector("canvas"), { seed: seedBy(seed), cols, wrap: !!wrap, interval, limit: seed === "rpent" ? 400 : 0 }))
+  }
+})
+
+let current = 0
+if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed")
+// Scroll mode (phones): every slide is visible; one becomes "active" (animations, videos) as it scrolls into view.
+const scrollQuery = matchMedia("(max-width: 700px), (max-height: 500px)")
+const isScroll = () => scrollQuery.matches
+document.documentElement.classList.toggle("scroll", isScroll())
+scrollQuery.addEventListener("change", () => location.reload())
+if (isScroll()) {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    en.target.classList.toggle("active", en.isIntersecting || en.target.classList.contains("active"))
+    en.target.querySelectorAll("video").forEach((v) => en.isIntersecting ? v.play().catch(() => {}) : v.pause())
+    if (en.isIntersecting) current = slides.indexOf(en.target)
+  }), { threshold: 0.25 })
+  slides.forEach((s) => io.observe(s))
+  // Slides are laid out for 16:9. On a phone, grids with several columns drop to one (or to as many
+  // 160 px tracks as fit, for grids of small items), and rows that overflow wrap.
+  requestAnimationFrame(() => slides.forEach((s) => s.querySelectorAll("*").forEach((el) => {
+    if (el.closest("pre, table, svg, .anno")) return
+    const cs = getComputedStyle(el)
+    if (cs.display === "grid" || cs.display === "inline-grid") {
+      const cols = cs.gridTemplateColumns.split(" ").length
+      const small = [...el.children].every((c) => c.textContent.trim().length < 40 && !c.querySelector("p, ul, img, video"))
+      if (cols > 1) el.style.gridTemplateColumns = small ? "repeat(auto-fill, minmax(min(100%, 150px), 1fr))" : "minmax(0, 1fr)"
+      el.style.gridColumn = ""
+    } else if (cs.display === "flex" && cs.flexDirection.startsWith("row") && el.scrollWidth > el.clientWidth + 1) {
+      el.style.flexWrap = "wrap"
+    }
+  })))
+}
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i))
+  // scroll only this window (scrollIntoView would also scroll a page that embeds the deck)
+  if (isScroll()) { if (current > 0 || location.hash) scrollTo({ top: slides[current].getBoundingClientRect().top + scrollY }); return }
+  slides.forEach((s, idx) => {
+    s.classList.toggle("active", idx === current)
+    s.classList.toggle("prev", idx < current)
+  })
+  document.body.classList.toggle("on-band", slides[current].classList.contains("band"))
+  counter.textContent = `${pad(current + 1)} / ${pad(slides.length)}`
+  progress.style.width = `${((current + 1) / slides.length) * 100}%`
+  history.replaceState(null, "", `#${current + 1}`)
+  // videos play only on their own slide, from the start each time it opens
+  slides.forEach((s, idx) => s.querySelectorAll("video").forEach((v) => {
+    if (idx === current) { v.currentTime = 0; v.play().catch(() => {}) } else v.pause()
+  }))
+}
+
+// Theme follows the system; the button (or T) overrides it for this tab only.
+const themeBtn = document.getElementById("themeBtn")
+const systemDark = matchMedia("(prefers-color-scheme: dark)")
+const isDark = () => {
+  const t = document.documentElement.dataset.theme
+  return t ? t === "dark" : systemDark.matches
+}
+function applyTheme() {
+  readTokens()
+  plates.forEach((p) => p.draw())
+  const next = isDark() ? "light" : "dark"
+  themeBtn.textContent = next === "dark" ? "◐ Dark" : "◑ Light"
+  themeBtn.setAttribute("aria-label", `Switch to ${next} theme`)
+}
+function toggleTheme() {
+  document.documentElement.dataset.theme = isDark() ? "light" : "dark"
+  try { sessionStorage.setItem("deck-theme", document.documentElement.dataset.theme) } catch {}
+  applyTheme()
+}
+try { const t = sessionStorage.getItem("deck-theme"); if (t) document.documentElement.dataset.theme = t } catch {}
+applyTheme()
+themeBtn.onclick = toggleTheme
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(current + 1) }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(current - 1) }
+  else if (e.key === "Home") show(0)
+  else if (e.key === "End") show(slides.length - 1)
+  else if (e.key.toLowerCase() === "t") toggleTheme()
+  else if (e.key.toLowerCase() === "i" && document.querySelector(".slide.toc")) jumpTo(document.querySelector(".slide.toc").id)
+  else if (e.key.toLowerCase() === "b" || e.key === "Backspace") { e.preventDefault(); history.back() }
+  else if (e.key.toLowerCase() === "f") toggleFullscreen()
+})
+// Swipe left/right on touch screens in slide mode
+let touchX = null
+addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX }, { passive: true })
+addEventListener("touchend", (e) => {
+  if (touchX === null || isScroll()) return
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null
+  if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1))
+}, { passive: true })
+// F toggles full screen. Embedded in a page of the same site, the page's frame is what goes full screen,
+// so F has to look at (and exit) the parent document's full screen too.
+function toggleFullscreen() {
+  let host = document
+  try { if (window !== parent && parent.document) host = parent.document } catch { /* other origin */ }
+  if (host.fullscreenElement || document.fullscreenElement) (host.fullscreenElement ? host : document).exitFullscreen()
+  else (window.frameElement || document.documentElement).requestFullscreen?.()
+}
+document.getElementById("prevBtn").onclick = () => show(current - 1)
+document.getElementById("nextBtn").onclick = () => show(current + 1)
+addEventListener("resize", () => plates.forEach((p) => p.resize()))
+systemDark.addEventListener("change", applyTheme)
+
+// Copy buttons on code blocks
+document.querySelectorAll("pre").forEach((pre) => {
+  const btn = document.createElement("button")
+  btn.className = "copy"
+  btn.textContent = "Copy"
+  btn.onclick = async () => {
+    const text = [...pre.childNodes].filter((n) => n !== btn).map((n) => n.textContent).join("").trim()
+    await navigator.clipboard.writeText(text)
+    btn.textContent = "Copied"
+    btn.classList.add("done")
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done") }, 1200)
+  }
+  pre.appendChild(btn)
+})
+
+// Links to a slide's id (an index slide, "back to the index") jump to that slide.
+function showId(id) {
+  if (!id) return false // an empty hash would match the first slide without an id
+  const i = slides.findIndex((s) => s.id === id)
+  if (i >= 0) show(i)
+  return i >= 0
+}
+// A jump leaves the current slide in the browser history, so B, Backspace or the
+// browser's back button returns to where you were.
+function jumpTo(id) {
+  if (!slides.some((s) => s.id === id)) return false
+  history.pushState(null, "", `#${current + 1}`)
+  return showId(id)
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]')
+  if (a && jumpTo(decodeURIComponent(a.getAttribute("href").slice(1)))) e.preventDefault()
+})
+
+function fromLocation() {
+  const h = decodeURIComponent(location.hash.slice(1))
+  if (!showId(h) && Number.isFinite(parseInt(h, 10)) && parseInt(h, 10) - 1 !== current) show(parseInt(h, 10) - 1)
+}
+addEventListener("hashchange", fromLocation)
+addEventListener("popstate", fromLocation)
+
+const fromHash = parseInt(location.hash.slice(1), 10)
+if (!showId(decodeURIComponent(location.hash.slice(1)))) show(Number.isFinite(fromHash) ? fromHash - 1 : 0)
+requestAnimationFrame(loop)
+// Fonts change text metrics; re-measure canvases once they load.
+document.fonts?.ready.then(() => plates.forEach((p) => p.resize()))
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.claude/
+node_modules/
+dist/
+my-tasks.html
+exports/
+
+# Projects are private by default: only the skeleton and the example ship.
+output/*
+!output/_example/
+!output/ai-at-work/

@@ -1,0 +1,14 @@
+{
+  "name": "deck-tools",
+  "private": true,
+  "type": "module",
+  "description": "Check, export and cut decks: overflow check, PNG/PDF/PPTX export, social pages.",
+  "scripts": {
+    "check": "node check.mjs",
+    "export": "node export.mjs",
+    "pages": "node pages.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

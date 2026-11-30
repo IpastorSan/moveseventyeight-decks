@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <!-- Move78 logo, light: for light backgrounds. Geometry and colours: docs/brand.md. -->
+  <rect width="800" height="800" fill="#f1f4f3"/>
+  <g fill="#cbd2d4"><rect x="109" y="109" width="6" height="582"/><rect x="109" y="109" width="582" height="6"/><rect x="301" y="109" width="6" height="582"/><rect x="109" y="301" width="582" height="6"/><rect x="493" y="109" width="6" height="582"/><rect x="109" y="493" width="582" height="6"/><rect x="685" y="109" width="6" height="582"/><rect x="109" y="685" width="582" height="6"/></g>
+  <g fill="#1b2023"><rect x="320" y="128" width="160" height="160"/><rect x="512" y="320" width="160" height="160"/><rect x="128" y="512" width="160" height="160"/><rect x="320" y="512" width="160" height="160"/></g>
+  <rect x="512" y="512" width="160" height="160" fill="#cd3a16"/>
+</svg>

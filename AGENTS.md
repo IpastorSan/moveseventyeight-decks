@@ -50,11 +50,26 @@ can hide the corner mark with `<meta name="deck-mark" content="off">`.
 
 ## The process
 
-1. **Brief.** Write down the audience, the one idea they leave with, the sections (3 to 7) and the
-   language. Confirm it before writing slides.
+1. **Brief.** Write down the audience, the one idea they leave with, the sections (3 to 7), the
+   language, and whether the deck gets **hover definitions** (see below). Raise that last one every
+   time: recommend it whenever the deck uses jargon or acronyms the audience may not know. Confirm the
+   brief before writing slides.
 2. **Deck.** Create `output/<project>/` from `output/_example/`, copy `engine/deck-template.html` to
    `presentation/index.html`, and write the slides with the components in `engine/components.md`.
-   Media goes in `presentation/media/`.
+   Media goes in `presentation/media/`. If the brief says yes to hover definitions, write the
+   glossary once the slides are stable (step 2b).
+2b. **Glossary (optional).** Terms in slide text get a dotted vermilion underline and a short
+   definition on hover, so the reader never leaves the deck to look up TLS or RAG. The engine links the
+   terms at runtime; the deck only names its glossary in the `<head>`:
+   `<meta name="deck-glossary" content="media/glossary.js">`. That file sets
+   `window.DECK_GLOSSARY = [{ id, term, forms, def, deck }]`: `forms` are the exact strings as they
+   appear on the slides (forms with two or more capitals match case-sensitively; skip ordinary words
+   with another meaning), `def` is one or two plain sentences in the brand voice, and `deck` optionally
+   names another deck folder that covers the term (a link in the popover). Keep it in `media/` so
+   `publish.mjs` carries it to the website. A series of decks can share one file in a folder beside
+   them (`<meta … content="../../<series>-glossary/glossary.js">`), at the cost of publishing it separately. Format and matching
+   rules: the "Glossary popovers" row in `engine/components.md`; the public example is
+   `output/ai-at-work/presentation/media/glossary.js`.
 3. **Check.** `node tools/check.mjs output/<project>/presentation/index.html` must print `ok` at the
    three desktop sizes and on the phone. Then look: open it in both themes (`T`), and read the phone
    version with `node tools/phone.mjs <deck> <dir>`. The check catches overflow, not ugliness.

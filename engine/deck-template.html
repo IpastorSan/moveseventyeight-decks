@@ -60,6 +60,22 @@
   a.ext { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--ink-3); }
   a.ext:hover, a.ext:focus-visible { color: var(--stain-ink); text-decoration-style: solid; text-decoration-color: currentColor; }
   .band a.ext { text-decoration-color: var(--on-band-2); }
+  /* glossary terms: linked at runtime from <meta name="deck-glossary">; hover previews, click pins */
+  .slide .term { display: inline; font: inherit; color: inherit; line-height: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
+    text-decoration: underline dotted var(--stain); text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
+  .slide .term:hover, .slide .term.open { background: var(--stain-soft); color: var(--ink); }
+  .term-pop { position: fixed; z-index: 60; width: min(27rem, 92vw); max-height: 70vh; overflow-y: auto;
+    padding: .9rem 1.05rem 1rem; background: var(--sheet); color: var(--ink); border: 1.5px solid var(--ink);
+    border-radius: 2px; box-shadow: 4px 4px 0 var(--stain); font-size: 1rem; line-height: 1.45; text-align: left; }
+  .term-pop[hidden] { display: none; }
+  .term-pop.pinned { border-color: var(--stain); }
+  .term-pop .tp-head { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+  .term-pop strong { font-family: var(--f-display); font-size: 1.15rem; }
+  .term-pop .tp-deck { font: 500 .72rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--stain-ink); white-space: nowrap; text-decoration: none; }
+  .term-pop .tp-deck:hover { text-decoration: underline; }
+  .term-pop p { margin: .35rem 0 0; color: var(--ink-2); }
+  .term-pop .tp-hint { font: 500 .68rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: .55rem; }
+  .term-pop.pinned .tp-hint { display: none; }
 
   .deck { position: relative; width: 100vw; height: 100vh; }
   .slide {
@@ -708,6 +724,10 @@ const SCENES = {
   },
 }
 
+/* Deck-local scenes: a deck may define window.DECK_SCENES = { name: { cols, rows, period, still, draw(g, t) } }
+   in a <script> placed before <div class="progress"> (that part survives apply-style.py). */
+Object.assign(SCENES, window.DECK_SCENES || {})
+
 /** Plays a scene on a canvas; shares the plates loop and restarts each time its slide opens. */
 class Scene {
   constructor(cv) {
@@ -1219,6 +1239,110 @@ function fromLocation() {
 }
 addEventListener("hashchange", fromLocation)
 addEventListener("popstate", fromLocation)
+
+/* ---------- glossary: hover definitions for technical terms ----------
+   A deck opts in with <meta name="deck-glossary" content="path/glossary.js">. That script sets
+   window.DECK_GLOSSARY = [{ id, term, forms: [...], def, deck }]. The first use of each term per slide
+   is wrapped in a .term button (not in titles, code, links or labels). Hover previews, click pins,
+   Esc or a slide change closes. A form with two or more capitals matches case-sensitively. */
+function linkGlossary(entries) {
+  const byForm = new Map(), byId = new Map(entries.map((e) => [e.id, e]))
+  entries.forEach((e) => (e.forms?.length ? e.forms : [e.term]).forEach((f) => {
+    const k = f.toLowerCase()
+    if (!byForm.has(k)) byForm.set(k, [])
+    byForm.get(k).push({ form: f, id: e.id, exact: (f.match(/[A-Z]/g) || []).length >= 2 })
+  }))
+  const forms = [...byForm.keys()].sort((a, b) => b.length - a.length)
+  if (!forms.length) return
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  const re = new RegExp(`(?<![\\p{L}\\p{N}_-])(?:${forms.map(esc).join("|")})(?![\\p{L}\\p{N}_])`, "giu")
+  const SKIP = "h1,h2,h3,th,pre,code,kbd,a,button,script,style,svg,canvas,.tag,.kicker,.num-big,.chip,.anno,.hud,.term,.term-pop,.plate-tag"
+  const here = location.pathname.split("/").slice(-3, -2)[0]
+  slides.forEach((slide) => {
+    const used = new Set(), nodes = []
+    const walk = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => n.nodeValue.trim() && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+    })
+    while (walk.nextNode()) nodes.push(walk.currentNode)
+    nodes.forEach((node) => {
+      const text = node.nodeValue, frag = document.createDocumentFragment()
+      let last = 0, m, hit = false
+      re.lastIndex = 0
+      while ((m = re.exec(text))) {
+        const cand = byForm.get(m[0].toLowerCase()) || []
+        const c = cand.find((x) => (x.exact ? x.form === m[0] : true) && !used.has(x.id))
+        if (!c) continue
+        used.add(c.id); hit = true
+        frag.append(text.slice(last, m.index))
+        const b = document.createElement("button")
+        b.type = "button"; b.className = "term"; b.dataset.term = c.id; b.textContent = m[0]
+        b.setAttribute("aria-haspopup", "dialog")
+        frag.append(b)
+        last = m.index + m[0].length
+      }
+      if (!hit) return
+      frag.append(text.slice(last))
+      node.replaceWith(frag)
+    })
+  })
+
+  const pop = document.createElement("div")
+  pop.className = "term-pop"; pop.id = "term-pop"; pop.hidden = true
+  pop.setAttribute("role", "dialog"); pop.tabIndex = -1
+  document.body.append(pop)
+  let cur = null, pinned = false, showT = 0, hideT = 0
+  const html = (x) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
+  function place(el) {
+    const r = el.getBoundingClientRect(), p = pop.getBoundingClientRect(), m = 10
+    const left = Math.min(Math.max(m, r.left + r.width / 2 - p.width / 2), innerWidth - p.width - m)
+    let top = r.bottom + m
+    if (top + p.height > innerHeight - m && r.top - p.height - m > m) top = r.top - p.height - m
+    pop.style.left = `${left}px`; pop.style.top = `${Math.max(m, top)}px`
+  }
+  function open(el) {
+    const e = byId.get(el.dataset.term)
+    if (!e) return
+    cur?.classList.remove("open")
+    cur = el; el.classList.add("open"); el.setAttribute("aria-expanded", "true")
+    const link = e.deck && e.deck !== here
+      ? `<a class="tp-deck" href="../../${html(e.deck)}/presentation/index.html" target="_blank" rel="noopener">→ deck ${html(e.deck.slice(3, 5))}</a>` : ""
+    pop.innerHTML = `<div class="tp-head"><strong>${html(e.term)}</strong>${link}</div><p>${html(e.def)}</p><div class="tp-hint">Click to pin · Esc closes</div>`
+    pop.classList.toggle("pinned", pinned)
+    pop.hidden = false
+    place(el)
+  }
+  function close() {
+    clearTimeout(showT); pinned = false; pop.hidden = true
+    if (cur) { cur.classList.remove("open"); cur.setAttribute("aria-expanded", "false") }
+    cur = null
+  }
+  document.addEventListener("mouseover", (e) => {
+    const t = e.target.closest?.(".term")
+    if (t) { clearTimeout(hideT); if (pinned || t === cur) return; clearTimeout(showT); showT = setTimeout(() => open(t), 120) }
+    else if (e.target.closest?.(".term-pop")) clearTimeout(hideT)
+  })
+  document.addEventListener("mouseout", (e) => {
+    if (!e.target.closest?.(".term, .term-pop")) return
+    clearTimeout(showT)
+    if (!pinned) hideT = setTimeout(close, 220)
+  })
+  document.addEventListener("focusin", (e) => { const t = e.target.closest?.(".term"); if (t && !pinned) open(t) })
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".term")
+    if (t) { e.preventDefault(); if (pinned && t === cur) return close(); pinned = true; open(t); return }
+    if (!e.target.closest(".term-pop")) close()
+  })
+  document.addEventListener("keydown", (e) => { if (!pop.hidden && (e.key === "Escape" || !["Shift", "Tab"].includes(e.key))) close() }, true)
+  addEventListener("scroll", () => { if (!pop.hidden && !pinned) close() }, { passive: true })
+  addEventListener("resize", () => { if (cur && !pop.hidden) place(cur) })
+}
+const glossarySrc = document.querySelector('meta[name="deck-glossary"]')?.content
+if (glossarySrc) {
+  const gs = document.createElement("script")
+  gs.src = glossarySrc
+  gs.onload = () => window.DECK_GLOSSARY && linkGlossary(window.DECK_GLOSSARY)
+  document.head.append(gs)
+}
 
 const fromHash = parseInt(location.hash.slice(1), 10)
 if (!showId(decodeURIComponent(location.hash.slice(1)))) show(Number.isFinite(fromHash) ? fromHash - 1 : 0)

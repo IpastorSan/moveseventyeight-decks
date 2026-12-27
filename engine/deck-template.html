@@ -1166,6 +1166,9 @@ function toggleTheme() {
 try { const t = sessionStorage.getItem("deck-theme"); if (t) document.documentElement.dataset.theme = t } catch {}
 applyTheme()
 themeBtn.onclick = toggleTheme
+// Redraw scenes when the theme changes from outside (a tool, another script) or with the system.
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
+systemDark.addEventListener("change", applyTheme)
 
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return

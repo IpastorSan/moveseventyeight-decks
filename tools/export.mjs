@@ -12,12 +12,16 @@ const project = basename(resolve(dirname(deck), '..'))
 const out = resolve(a.out || join(dirname(deck), 'dist')); const frames = join(out, 'frames')
 await rm(frames, { recursive: true, force: true }); await mkdir(frames, { recursive: true })
 const srv = await serve(); const b = await launchBrowser()
-const p = await b.newPage({ viewport: { width: 1920, height: 1080 } })
+const theme = a.theme === 'dark' ? 'dark' : 'light'
+// The theme is set before the deck loads: cell scenes read their colours when the page starts,
+// so switching data-theme afterwards left canvases in light colours on a dark page.
+const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, colorScheme: theme })
+await p.addInitScript((theme) => { try { sessionStorage.setItem('deck-theme', theme) } catch {} }, theme)
 await p.goto(srv.url(deck) + '#1'); await p.waitForTimeout(1200)
 await p.evaluate((theme) => {
   document.documentElement.dataset.theme = theme
   const st = document.createElement('style'); st.textContent = '.progress,.hint,.hud{display:none!important}'; document.head.appendChild(st)
-}, a.theme || 'light')
+}, theme)
 const n = await p.$$eval('.slide', (s) => s.length)
 for (let i = 1; i <= n; i++) {
   await p.evaluate((i) => { location.hash = String(i) }, i); await p.waitForTimeout(1400)
